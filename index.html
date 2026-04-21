@@ -1,0 +1,479 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.dash{padding:0.5rem 0 2rem}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:#0F2744;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand-mark span{color:#fff;font-size:12px;font-weight:500;letter-spacing:.5px}
+.brand-name{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.brand-sub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+.month-pill{font-size:11px;padding:4px 14px;border-radius:20px;background:var(--color-background-info);color:var(--color-text-info);font-weight:500}
+
+.upload-bar{display:flex;align-items:center;gap:10px;border:1px dashed var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:10px 14px;margin-bottom:1.25rem;cursor:pointer;background:var(--color-background-secondary)}
+.upload-bar:hover{border-color:var(--color-border-info);background:var(--color-background-info)}
+.upload-ico{width:32px;height:32px;border-radius:8px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.upload-ico svg{width:14px;height:14px;stroke:var(--color-text-secondary);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.upload-text{flex:1}
+.upload-title{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.upload-hint{font-size:11px;color:var(--color-text-tertiary)}
+.upload-badge{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--color-background-success);color:var(--color-text-success);font-weight:500;white-space:nowrap}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:1.25rem}
+.flabel{font-size:11px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.5px;margin-right:2px}
+.chip{font-size:12px;padding:4px 12px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--color-border-info);color:var(--color-text-info)}
+.chip.on{background:#0F2744;color:#fff;border-color:#0F2744}
+.sep{width:0.5px;height:18px;background:var(--color-border-tertiary)}
+
+.krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:1.25rem}
+.kcard{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px}
+.klabel{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.kval{font-size:21px;font-weight:500;color:var(--color-text-primary);line-height:1;margin-bottom:4px}
+.ktgt{font-size:11px;color:var(--color-text-tertiary)}
+.kbadge{display:inline-block;font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px;margin-top:5px}
+.bg-g{background:var(--color-background-success);color:var(--color-text-success)}
+.bg-a{background:var(--color-background-warning);color:var(--color-text-warning)}
+.bg-r{background:var(--color-background-danger);color:var(--color-text-danger)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px}
+.stitle{font-size:10px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.stitle-tgt{font-size:10px;color:var(--color-text-tertiary)}
+
+.lbrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.lbrow:last-child{border-bottom:none;padding-bottom:0}
+.lbrank{width:20px;font-size:12px;text-align:center;flex-shrink:0;color:var(--color-text-tertiary)}
+.lbname{flex:1;min-width:0}
+.lbn{font-size:13px;color:var(--color-text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbs{font-size:10px;color:var(--color-text-tertiary)}
+.lbbar{width:60px;height:4px;background:var(--color-border-tertiary);border-radius:4px;flex-shrink:0;overflow:hidden}
+.lbfill{height:4px;border-radius:4px}
+.lbval{font-size:12px;font-weight:500;min-width:44px;text-align:right;flex-shrink:0;color:var(--color-text-primary)}
+.lbpct{font-size:10px;min-width:36px;text-align:right;flex-shrink:0}
+
+.scard-hdr{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(7,minmax(0,1fr));gap:4px;padding:0 0 8px;border-bottom:0.5px solid var(--color-border-secondary);margin-bottom:2px}
+.scard-row{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(7,minmax(0,1fr));gap:4px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);align-items:center}
+.scard-row:last-child{border-bottom:none}
+.shdr{font-size:9px;font-weight:500;color:var(--color-text-tertiary);text-align:center;text-transform:uppercase;letter-spacing:.3px}
+.shdr:first-child{text-align:left}
+.sbadge{font-size:9px;font-weight:500;padding:2px 5px;border-radius:10px;text-align:center;display:block}
+.sname{font-size:12px;color:var(--color-text-primary)}
+.ssub{font-size:10px;color:var(--color-text-tertiary)}
+
+.chart-wrap{position:relative;width:100%}
+.donut-row{display:flex;align-items:center;gap:16px}
+.dleg{flex:1}
+.dleg-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--color-text-secondary);margin-bottom:6px}
+.dleg-dot{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+</style>
+
+<div class="dash">
+<h2 class="sr-only">ETO FC40 MTD Sales Performance Dashboard — advisor leaderboards, balanced scorecard, and KPI charts</h2>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark"><span>ETO</span></div>
+    <div>
+      <div class="brand-name">FC40 Performance Dashboard</div>
+      <div class="brand-sub">Month-to-date · Evesham & Tewkesbury</div>
+    </div>
+  </div>
+  <span class="month-pill" id="mpill">April 2026</span>
+</div>
+
+<div class="upload-bar" id="upzone" onclick="document.getElementById('finput').click()">
+  <div class="upload-ico">
+    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+  </div>
+  <div class="upload-text">
+    <div class="upload-title">Upload daily spreadsheet to refresh</div>
+    <div class="upload-hint">Reads "MTD perf", "Actuals" & "Targets" tabs automatically</div>
+  </div>
+  <span class="upload-badge" id="fname">Dynamic_performance.xlsx</span>
+</div>
+<input type="file" id="finput" accept=".xlsx,.xls" style="display:none">
+
+<div class="filters">
+  <span class="flabel">Store</span>
+  <div id="sf"></div>
+  <div class="sep"></div>
+  <span class="flabel">Advisor</span>
+  <div id="af" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+</div>
+
+<div class="krow" id="krow"></div>
+
+<div class="grid2">
+  <div class="card"><div class="stitle">SR New leaderboard <span class="stitle-tgt">Target £15.00</span></div><div id="lb1"></div></div>
+  <div class="card"><div class="stitle">SR Upg leaderboard <span class="stitle-tgt">Target £24.00</span></div><div id="lb2"></div></div>
+</div>
+<div class="grid2">
+  <div class="card"><div class="stitle">Total SR leaderboard <span class="stitle-tgt">Target £27.50</span></div><div id="lb3"></div></div>
+  <div class="card"><div class="stitle">Insurance strike rate <span class="stitle-tgt">Target 33%</span></div><div id="lb4"></div></div>
+</div>
+<div class="grid2">
+  <div class="card"><div class="stitle">HBB new volume <span class="stitle-tgt">vs target</span></div><div id="lb5"></div></div>
+  <div class="card"><div class="stitle">Scamguard attach % <span class="stitle-tgt">Target 70%</span></div><div id="lb6"></div></div>
+</div>
+
+<div class="card" style="margin-bottom:12px">
+  <div class="stitle">Balanced scorecard — % to target</div>
+  <div class="scard-hdr">
+    <div class="shdr">Advisor</div>
+    <div class="shdr">SR New</div>
+    <div class="shdr">SR Upg</div>
+    <div class="shdr">Total SR</div>
+    <div class="shdr">HBB New</div>
+    <div class="shdr">HBB RG</div>
+    <div class="shdr">Ins SR</div>
+    <div class="shdr">Overall</div>
+  </div>
+  <div id="scorecard"></div>
+</div>
+
+<div class="grid3">
+  <div class="card">
+    <div class="stitle">Volume split</div>
+    <div class="donut-row">
+      <div style="position:relative;width:90px;height:90px;flex-shrink:0"><canvas id="dc1" role="img" aria-label="Donut showing New vs Upg vs HBB volumes">New vs Upg vs HBB breakdown</canvas></div>
+      <div class="dleg" id="dc1-leg"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="stitle">HBB new vs regrade</div>
+    <div class="donut-row">
+      <div style="position:relative;width:90px;height:90px;flex-shrink:0"><canvas id="dc2" role="img" aria-label="Donut showing HBB New vs HBB Regrade">HBB New vs Regrade</canvas></div>
+      <div class="dleg" id="dc2-leg"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="stitle">Insurance & scamguard</div>
+    <div class="donut-row">
+      <div style="position:relative;width:90px;height:90px;flex-shrink:0"><canvas id="dc3" role="img" aria-label="Donut showing Insurance and Scamguard attach rates">Insurance vs Scamguard</canvas></div>
+      <div class="dleg" id="dc3-leg"></div>
+    </div>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <div class="stitle">Total SR by advisor (£)</div>
+    <div class="chart-wrap" style="height:200px"><canvas id="ch1" role="img" aria-label="Bar chart of Total SR by advisor">Total SR bar chart</canvas></div>
+  </div>
+  <div class="card">
+    <div class="stitle">Mobile volumes by advisor</div>
+    <div class="chart-wrap" style="height:200px"><canvas id="ch2" role="img" aria-label="Stacked bar chart of New and Upg volumes by advisor">Volume stacked bar chart</canvas></div>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <div class="stitle">HBB & TV volumes</div>
+    <div class="chart-wrap" style="height:180px"><canvas id="ch3" role="img" aria-label="Grouped bar chart of HBB and TV volumes vs target">HBB TV grouped bars</canvas></div>
+  </div>
+  <div class="card">
+    <div class="stitle">Minute 1 accuracy volume</div>
+    <div class="chart-wrap" style="height:180px"><canvas id="ch4" role="img" aria-label="Horizontal bar chart of Minute 1 accuracy volume by advisor">M1 accuracy horizontal bars</canvas></div>
+  </div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const PALETTE = ['#185FA5','#1D9E75','#BA7517','#A32D2D','#534AB7','#0F6E56','#E24B4A','#639922'];
+const STORE_NAMES = {'R052':'Evesham','4608':'Tewkesbury'};
+
+let DATA = [];
+let activeStore = 'All';
+let activeAdvisor = 'All';
+let charts = {};
+
+const DEFAULT = [
+  {name:'Luke',    fullName:'Luke Bowkett',    store:'Evesham',    uin:'617414900', srNew:21.36, srUpg:55.68, totalSR:62.22, hbbNew:3,  hbbRg:4,  ins:38.46, scam:55.81, gaming:0, tv:2,  newVol:12, upgVol:38, hbbRgVol:4,  m1:18, gp:4000, gpTgt:12989.22, newTgt:35,  newHsTgt:9,  upgTgt:64, upgHsTgt:41, hbbNewTgt:12, hbbRgTgt:9,  insTgt:0.33, scamTgt:0.7,  gamingTgt:2, tvTgt:7, srNewTgt:15, srUpgTgt:24, totalSrTgt:27.5},
+  {name:'Jay',     fullName:'Mohammed Ahmed',  store:'Evesham',    uin:'615518853', srNew:19.2,  srUpg:21.66, totalSR:26.97, hbbNew:4,  hbbRg:3,  ins:43.33, scam:57.5,  gaming:2, tv:1,  newVol:11, upgVol:30, hbbRgVol:3,  m1:14, gp:2000, gpTgt:13607.76, newTgt:37,  newHsTgt:9,  upgTgt:67, upgHsTgt:43, hbbNewTgt:12, hbbRgTgt:9,  insTgt:0.33, scamTgt:0.7,  gamingTgt:2, tvTgt:7, srNewTgt:15, srUpgTgt:24, totalSrTgt:27.5},
+  {name:'Ameen',   fullName:'Ameen Shariff',   store:'Evesham',    uin:'611939683', srNew:13.57, srUpg:22.54, totalSR:27.86, hbbNew:5,  hbbRg:6,  ins:21.43, scam:48.15, gaming:0, tv:1,  newVol:7,  upgVol:23, hbbRgVol:6,  m1:8,  gp:1000, gpTgt:0,        newTgt:0,   newHsTgt:0,  upgTgt:0,  upgHsTgt:0,  hbbNewTgt:0,  hbbRgTgt:0,  insTgt:0.33, scamTgt:0.7,  gamingTgt:0, tvTgt:0, srNewTgt:15, srUpgTgt:24, totalSrTgt:27.5},
+  {name:'Val',     fullName:'Val',             store:'Evesham',    uin:'',          srNew:0,     srUpg:0,     totalSR:0,     hbbNew:0,  hbbRg:0,  ins:0,     scam:0,     gaming:0, tv:0,  newVol:0,  upgVol:0,  hbbRgVol:0,  m1:0,  gp:5000, gpTgt:2551.45,  newTgt:7,   newHsTgt:2,  upgTgt:13, upgHsTgt:8,  hbbNewTgt:2,  hbbRgTgt:2,  insTgt:0.33, scamTgt:0.7,  gamingTgt:1, tvTgt:2, srNewTgt:15, srUpgTgt:24, totalSrTgt:27.5},
+  {name:'Imran',   fullName:'Imran Ahmed',     store:'Tewkesbury', uin:'613562612', srNew:14.55, srUpg:17.67, totalSR:23.93, hbbNew:6,  hbbRg:4,  ins:33.33, scam:24.14, gaming:0, tv:2,  newVol:14, upgVol:19, hbbRgVol:4,  m1:2,  gp:7000, gpTgt:6166.36,  newTgt:22,  newHsTgt:7,  upgTgt:40, upgHsTgt:25, hbbNewTgt:7,  hbbRgTgt:5,  insTgt:0.33, scamTgt:0.7,  gamingTgt:2, tvTgt:4, srNewTgt:15, srUpgTgt:24, totalSrTgt:27.5},
+  {name:'Kieran',  fullName:'Kieran Kilby',    store:'Tewkesbury', uin:'617719272', srNew:15.21, srUpg:22.75, totalSR:24.84, hbbNew:1,  hbbRg:1,  ins:66.67, scam:30,    gaming:0, tv:0,  newVol:2,  upgVol:9,  hbbRgVol:1,  m1:1,  gp:8000, gpTgt:4110.91,  newTgt:15,  newHsTgt:5,  upgTgt:27, upgHsTgt:17, hbbNewTgt:5,  hbbRgTgt:4,  insTgt:0.33, scamTgt:0.7,  gamingTgt:1, tvTgt:2, srNewTgt:15, srUpgTgt:24, totalSrTgt:27.5},
+  {name:'Tommy',   fullName:'Thomas Clarke',   store:'Tewkesbury', uin:'617965198', srNew:10.38, srUpg:26.4,  totalSR:25.02, hbbNew:3,  hbbRg:3,  ins:7.69,  scam:25,    gaming:1, tv:2,  newVol:10, upgVol:12, hbbRgVol:3,  m1:3,  gp:9000, gpTgt:5872.73,  newTgt:21,  newHsTgt:7,  upgTgt:38, upgHsTgt:24, hbbNewTgt:7,  hbbRgTgt:5,  insTgt:0.33, scamTgt:0.7,  gamingTgt:1, tvTgt:3, srNewTgt:15, srUpgTgt:24, totalSrTgt:27.5},
+];
+
+function pct(a,t){ if(!t||t===0) return null; return Math.round(a/t*100); }
+function badge(p){
+  if(p===null) return '<span class="sbadge" style="color:var(--color-text-tertiary)">—</span>';
+  const cls = p>=100?'bg-g':p>=80?'bg-a':'bg-r';
+  return `<span class="sbadge ${cls}">${p}%</span>`;
+}
+function kpill(p){
+  if(p===null) return '';
+  const cls = p>=100?'bg-g':p>=80?'bg-a':'bg-r';
+  return `<span class="kbadge ${cls}">${p}% to tgt</span>`;
+}
+
+function filtered(){
+  return DATA.filter(d=>{
+    if(activeStore!=='All' && d.store!==activeStore) return false;
+    if(activeAdvisor!=='All' && d.name!==activeAdvisor && d.fullName!==activeAdvisor) return false;
+    return true;
+  });
+}
+
+function buildFilters(){
+  const stores = ['All',...new Set(DATA.map(d=>d.store))];
+  const advisors = ['All',...DATA.map(d=>d.name)];
+  document.getElementById('sf').innerHTML = stores.map(s=>`<span class="chip${activeStore===s?' on':''}" style="margin-right:6px" onclick="setStore('${s}')">${s==='All'?'All stores':s}</span>`).join('');
+  document.getElementById('af').innerHTML = advisors.map(a=>`<span class="chip${activeAdvisor===a?' on':''}" onclick="setAdv('${a}')">${a==='All'?'All advisors':a}</span>`).join('');
+}
+
+function avg(arr,key){ const vals=arr.map(d=>d[key]||0); return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0; }
+function sum(arr,key){ return arr.reduce((a,d)=>a+(d[key]||0),0); }
+
+function buildKPIs(d){
+  const avgSrNew = avg(d,'srNew'), avgSrUpg=avg(d,'srUpg'), avgTotalSR=avg(d,'totalSR');
+  const avgIns=avg(d,'ins'), avgScam=avg(d,'scam');
+  const totHbbNew=sum(d,'hbbNew'), totHbbRg=sum(d,'hbbRg');
+  const totNew=sum(d,'newVol'), totUpg=sum(d,'upgVol');
+
+  const kpis=[
+    {l:'Avg SR New',    v:`£${avgSrNew.toFixed(2)}`,  tgt:'£15.00', p:pct(avgSrNew,15)},
+    {l:'Avg SR Upg',    v:`£${avgSrUpg.toFixed(2)}`,  tgt:'£24.00', p:pct(avgSrUpg,24)},
+    {l:'Avg Total SR',  v:`£${avgTotalSR.toFixed(2)}`,tgt:'£27.50', p:pct(avgTotalSR,27.5)},
+    {l:'New volume',    v:totNew,                      tgt:sum(d,'newTgt'), p:pct(totNew,sum(d,'newTgt'))},
+    {l:'Upg volume',    v:totUpg,                      tgt:sum(d,'upgTgt'), p:pct(totUpg,sum(d,'upgTgt'))},
+    {l:'HBB new',       v:totHbbNew,                   tgt:sum(d,'hbbNewTgt'), p:pct(totHbbNew,sum(d,'hbbNewTgt'))},
+    {l:'HBB regrade',   v:totHbbRg,                    tgt:sum(d,'hbbRgTgt'),  p:pct(totHbbRg,sum(d,'hbbRgTgt'))},
+    {l:'Ins strike',    v:`${avgIns.toFixed(1)}%`,     tgt:'33%', p:pct(avgIns,33)},
+    {l:'Scamguard %',   v:`${avgScam.toFixed(1)}%`,    tgt:'70%', p:pct(avgScam,70)},
+  ];
+  document.getElementById('krow').innerHTML = kpis.map(k=>`
+    <div class="kcard">
+      <div class="klabel">${k.l}</div>
+      <div class="kval">${k.v}</div>
+      <div class="ktgt">Tgt: ${k.tgt}</div>
+      ${kpill(k.p)}
+    </div>`).join('');
+}
+
+function buildLB(id, d, key, fmt, tgtKey){
+  const sorted=[...d].sort((a,b)=>(b[key]||0)-(a[key]||0));
+  const maxV=sorted[0]?.[key]||1;
+  const medals=['🥇','🥈','🥉'];
+  document.getElementById(id).innerHTML = sorted.map((r,i)=>{
+    const v=r[key]||0;
+    const tgt=tgtKey?r[tgtKey]:null;
+    const p=tgt?pct(v,tgt):null;
+    const pCls=p===null?'':p>=100?'bg-g':p>=80?'bg-a':'bg-r';
+    const barPct=Math.round(v/maxV*100);
+    const barCol=p===null?'#185FA5':p>=100?'#1D9E75':p>=80?'#BA7517':'#A32D2D';
+    return `<div class="lbrow">
+      <div class="lbrank">${i<3?medals[i]:i+1}</div>
+      <div class="lbname"><div class="lbn">${r.fullName||r.name}</div><div class="lbs">${r.store}</div></div>
+      <div class="lbbar"><div class="lbfill" style="width:${barPct}%;background:${barCol}"></div></div>
+      <div class="lbval">${fmt(v)}</div>
+      ${p!==null?`<span class="kbadge ${pCls}" style="font-size:9px;min-width:34px;text-align:center">${p}%</span>`:''}
+    </div>`;
+  }).join('');
+}
+
+function buildScorecard(d){
+  const scored = d.map(r=>{
+    const p1=pct(r.srNew,r.srNewTgt), p2=pct(r.srUpg,r.srUpgTgt), p3=pct(r.totalSR,r.totalSrTgt);
+    const p4=pct(r.hbbNew,r.hbbNewTgt), p5=pct(r.hbbRg,r.hbbRgTgt);
+    const p6=pct(r.ins,33);
+    const vals=[p1,p2,p3,p4,p5,p6].filter(v=>v!==null);
+    const overall=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;
+    return {...r,p1,p2,p3,p4,p5,p6,overall};
+  }).sort((a,b)=>(b.overall||0)-(a.overall||0));
+  document.getElementById('scorecard').innerHTML = scored.map(r=>`
+    <div class="scard-row">
+      <div><div class="sname">${r.fullName||r.name}</div><div class="ssub">${r.store}</div></div>
+      <div style="text-align:center">${badge(r.p1)}</div>
+      <div style="text-align:center">${badge(r.p2)}</div>
+      <div style="text-align:center">${badge(r.p3)}</div>
+      <div style="text-align:center">${badge(r.p4)}</div>
+      <div style="text-align:center">${badge(r.p5)}</div>
+      <div style="text-align:center">${badge(r.p6)}</div>
+      <div style="text-align:center">${badge(r.overall)}</div>
+    </div>`).join('');
+}
+
+function donut(id, legId, labels, vals, colors){
+  if(charts[id]){charts[id].destroy();delete charts[id];}
+  const total=vals.reduce((a,b)=>a+b,0)||1;
+  charts[id]=new Chart(document.getElementById(id),{
+    type:'doughnut',
+    data:{labels,datasets:[{data:vals,backgroundColor:colors,borderWidth:1.5,borderColor:'var(--color-background-primary)'}]},
+    options:{responsive:true,maintainAspectRatio:true,cutout:'60%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.label}: ${c.raw} (${Math.round(c.raw/total*100)}%)`}}}}
+  });
+  document.getElementById(legId).innerHTML = labels.map((l,i)=>`
+    <div class="dleg-item"><span class="dleg-dot" style="background:${colors[i]}"></span><span>${l}: <strong>${vals[i]}</strong></span></div>`).join('');
+}
+
+function bar(id, labels, datasets, yFmt, stacked){
+  if(charts[id]){charts[id].destroy();delete charts[id];}
+  charts[id]=new Chart(document.getElementById(id),{
+    type:'bar',
+    data:{labels,datasets},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:datasets.length>1,labels:{font:{size:10},boxWidth:10,padding:8}}},
+      scales:{
+        x:{stacked:!!stacked,ticks:{font:{size:10}},grid:{display:false}},
+        y:{stacked:!!stacked,ticks:{font:{size:10},callback:yFmt||((v)=>v)}}
+      }}
+  });
+}
+
+function hbar(id, labels, vals, colors){
+  if(charts[id]){charts[id].destroy();delete charts[id];}
+  charts[id]=new Chart(document.getElementById(id),{
+    type:'bar',
+    data:{labels,datasets:[{data:vals,backgroundColor:colors,borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',
+      plugins:{legend:{display:false}},
+      scales:{x:{ticks:{font:{size:10}}},y:{ticks:{font:{size:10}},grid:{display:false}}}}
+  });
+}
+
+function buildCharts(d){
+  const names=d.map(r=>r.name);
+  const tealBlue=['#1D9E75','#185FA5','#BA7517','#534AB7','#A32D2D','#0F6E56','#E24B4A'];
+
+  const totNew=sum(d,'newVol'), totUpg=sum(d,'upgVol');
+  const totHbbNew=sum(d,'hbbNew'), totHbbRg=sum(d,'hbbRg');
+  donut('dc1','dc1-leg',['New mobile','Upg mobile','HBB'],[totNew,totUpg,totHbbNew+totHbbRg],['#185FA5','#1D9E75','#BA7517']);
+  donut('dc2','dc2-leg',['HBB New','HBB Regrade'],[totHbbNew,totHbbRg],['#185FA5','#1D9E75']);
+  const avgIns=Math.round(avg(d,'ins')), avgScam=Math.round(avg(d,'scam'));
+  donut('dc3','dc3-leg',['Ins attach','Scamguard'],[avgIns,avgScam],['#BA7517','#534AB7']);
+
+  bar('ch1',names,[{
+    label:'Total SR',
+    data:d.map(r=>Math.round(r.totalSR*100)/100),
+    backgroundColor:d.map(r=>r.totalSR>=r.totalSrTgt?'#1D9E75':'#A32D2D'),
+    borderRadius:3
+  }],v=>`£${v}`);
+
+  bar('ch2',names,[
+    {label:'New',data:d.map(r=>r.newVol||0),backgroundColor:'#185FA5',borderRadius:2,stack:'s'},
+    {label:'Upg',data:d.map(r=>r.upgVol||0),backgroundColor:'#1D9E75',borderRadius:2,stack:'s'},
+  ],null,true);
+
+  bar('ch3',names,[
+    {label:'HBB New',  data:d.map(r=>r.hbbNew||0),  backgroundColor:'#185FA5',borderRadius:2},
+    {label:'HBB Tgt',  data:d.map(r=>r.hbbNewTgt||0),backgroundColor:'rgba(24,95,165,0.2)',borderRadius:2},
+    {label:'TV',       data:d.map(r=>r.tv||0),       backgroundColor:'#1D9E75',borderRadius:2},
+  ]);
+
+  hbar('ch4',names,d.map(r=>r.m1||0),d.map((_,i)=>PALETTE[i%PALETTE.length]));
+}
+
+function render(){
+  buildFilters();
+  const d=filtered();
+  buildKPIs(d);
+  buildLB('lb1',d,'srNew',   v=>`£${v.toFixed(2)}`,'srNewTgt');
+  buildLB('lb2',d,'srUpg',   v=>`£${v.toFixed(2)}`,'srUpgTgt');
+  buildLB('lb3',d,'totalSR', v=>`£${v.toFixed(2)}`,'totalSrTgt');
+  buildLB('lb4',d,'ins',     v=>`${v.toFixed(1)}%`, null);
+  buildLB('lb5',d,'hbbNew',  v=>`${v}`,             'hbbNewTgt');
+  buildLB('lb6',d,'scam',    v=>`${v.toFixed(1)}%`, null);
+  buildScorecard(d);
+  buildCharts(d);
+}
+
+function parseWb(wb){
+  const mtd=wb.Sheets['MTD perf'];
+  const acts=wb.Sheets['Actuals'];
+  const tgts=wb.Sheets['Targets'];
+  if(!mtd&&!acts){return null;}
+
+  const actSheet=acts||mtd;
+  const actRows=XLSX.utils.sheet_to_json(actSheet,{header:1});
+  const tgtRows=tgts?XLSX.utils.sheet_to_json(tgts,{header:1}):[];
+
+  const actHdr=actRows[0]||[];
+  const col=n=>actHdr.findIndex(h=>h&&h.toString().trim().toLowerCase()===n.toLowerCase());
+
+  const cName=0, cUIN=1, cGP=col('GP'), cNew=col('Total New'), cNewHs=col('New H/S'),
+        cUpg=col('Total Upg'), cUpgHs=col('Upg H/s'), cHbbNew=col('HBB NEW'),
+        cHbbRg=col('HBB REGRADE'), cGaming=col('GAMING'), cScam=col('scamguard %'),
+        cIns=col('insurance %'), cTV=col('TV'), cSrNew=col('SR NEW'), cSrUpg=col('SR UPG'),
+        cTotSR=col('TOTAL SR'), cM1=col('Min 1 Acc Vol');
+
+  const tgtHdr=tgtRows[0]||[];
+  const tc=n=>tgtHdr.findIndex(h=>h&&h.toString().trim().toLowerCase()===n.toLowerCase());
+  const tcNew=tc('Total New'), tcNewHs=tc('New H/S'), tcUpg=tc('Total Upg'), tcUpgHs=tc('Upg H/s'),
+        tcHbbNew=tc('HBB NEW'), tcHbbRg=tc('HBB REGRADE'), tcGaming=tc('GAMING'),
+        tcScam=tc('scamguard'), tcIns=tc('insurance'), tcTV=tc('TV'), tcGP=tc('GP'),
+        tcSrNew=tc('SR NEW'), tcSrUpg=tc('SR UPG'), tcTotSR=tc('TOTAL SR');
+
+  const tgtMap={};
+  for(let i=1;i<tgtRows.length;i++){
+    const r=tgtRows[i];
+    if(!r||!r[0]||!r[0].toString().trim()) continue;
+    const nm=r[0].toString().trim();
+    tgtMap[nm]={
+      gpTgt:r[tcGP]||0, newTgt:r[tcNew]||0, newHsTgt:r[tcNewHs]||0,
+      upgTgt:r[tcUpg]||0, upgHsTgt:r[tcUpgHs]||0, hbbNewTgt:r[tcHbbNew]||0,
+      hbbRgTgt:r[tcHbbRg]||0, gamingTgt:r[tcGaming]||0, scamTgt:r[tcScam]||0,
+      insTgt:r[tcIns]||0, tvTgt:r[tcTV]||0,
+      srNewTgt:r[tcSrNew]||15, srUpgTgt:r[tcSrUpg]||24, totalSrTgt:r[tcTotSR]||27.5
+    };
+  }
+
+  const storeMap={'R052':'Evesham','4608':'Tewkesbury','Evesham':'Evesham','Tewkesbury':'Tewkesbury'};
+  const advisorStores={'Ameen':'Evesham','Jay':'Evesham','Luke':'Evesham','Val':'Evesham','Mohammed Ahmed':'Evesham','Luke Bowkett':'Evesham','Ameen Shariff':'Evesham','Imran':'Tewkesbury','Kieran':'Tewkesbury','Tommy':'Tewkesbury','Imran Ahmed':'Tewkesbury','Kieran Kilby':'Tewkesbury','Thomas Clarke':'Tewkesbury'};
+
+  const result=[];
+  for(let i=1;i<actRows.length;i++){
+    const r=actRows[i];
+    if(!r||!r[0]) continue;
+    const nm=r[0].toString().trim();
+    if(!nm||nm.toLowerCase().includes('fc40')||nm.toLowerCase().includes('evesham')||nm.toLowerCase().includes('tewkesbury')) continue;
+    const tg=tgtMap[nm]||{srNewTgt:15,srUpgTgt:24,totalSrTgt:27.5,hbbNewTgt:0,hbbRgTgt:0,newTgt:0,upgTgt:0};
+    const store=advisorStores[nm]||'Evesham';
+    result.push({
+      name:nm, fullName:nm, store,
+      uin:r[cUIN]?r[cUIN].toString():'',
+      gp:r[cGP]||0, newVol:r[cNew]||0, newHsVol:r[cNewHs]||0,
+      upgVol:r[cUpg]||0, upgHsVol:r[cUpgHs]||0, hbbNew:r[cHbbNew]||0,
+      hbbRg:r[cHbbRg]||0, gaming:r[cGaming]||0, scam:r[cScam]||0,
+      ins:r[cIns]||0, tv:r[cTV]||0, srNew:r[cSrNew]||0, srUpg:r[cSrUpg]||0,
+      totalSR:r[cTotSR]||0, m1:cM1>=0?r[cM1]||0:0,
+      ...tg
+    });
+  }
+  return result.length?result:null;
+}
+
+window.setStore=s=>{activeStore=s;render();};
+window.setAdv=a=>{activeAdvisor=a;render();};
+
+document.getElementById('finput').addEventListener('change',e=>{
+  const f=e.target.files[0];
+  if(!f)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{
+      const wb=XLSX.read(ev.target.result,{type:'binary'});
+      const parsed=parseWb(wb);
+      if(parsed&&parsed.length){
+        DATA=parsed;
+        activeStore='All';activeAdvisor='All';
+        document.getElementById('fname').textContent=f.name;
+        const now=new Date();
+        document.getElementById('mpill').textContent=now.toLocaleString('default',{month:'long',year:'numeric'});
+      } else {
+        alert('Could not read data — check the file has Actuals and Targets tabs');
+      }
+    }catch(err){console.error(err);alert('Error reading file');}
+    render();
+  };
+  reader.readAsBinaryString(f);
+});
+
+DATA=[...DEFAULT];
+render();
+</script>
